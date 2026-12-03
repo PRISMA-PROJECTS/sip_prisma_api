@@ -1,0 +1,66 @@
+name: sip-prisma-api
+
+services:
+
+  php:
+    image: prisma/sip-prisma-api-php:8.5.13
+
+    build:
+      context: .
+      dockerfile: docker/php/Dockerfile
+
+    container_name: sip-prisma-api-php
+    hostname: sip-prisma-api-php
+
+    restart: unless-stopped
+
+    working_dir: /var/www/html
+
+    environment:
+      TZ: America/Bogota
+      APP_ENV: prod
+      APP_DEBUG: "0"
+   
+    env_file:
+      - .env.prod.local
+
+    volumes:
+      - ./:/var/www/html:ro
+      - symfony_var:/var/www/html/var
+
+    networks:
+      - sip_prisma_api_internal
+      - prisma_internal
+
+    mem_limit: 768m
+    cpus: 1.0
+
+    security_opt:
+      - no-new-privileges:true
+
+    stop_grace_period: 30s
+
+    healthcheck:
+      test:
+        - CMD
+        - php
+        - -r
+        - "exit(@fsockopen('127.0.0.1', 9000) ? 0 : 1);"
+      interval: 30s
+      timeout: 5s
+      retries: 3
+      start_period: 20s
+
+networks:
+
+  sip_prisma_api_internal:
+    external: true
+
+  prisma_internal:
+    external: true
+
+volumes:
+
+  symfony_var:
+    name: sip_prisma_api_var
+    external: true
