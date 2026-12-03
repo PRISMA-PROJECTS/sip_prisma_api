@@ -1,0 +1,17 @@
+api_platform:
+    title: SIP Prisma API
+    description: API REST de la plataforma SIP Prisma
+    version: 1.0.0
+
+    formats:
+        jsonld: ['application/ld+json']
+        json: ['application/json']
+
+    defaults:
+        stateless: true
+        pagination_enabled: true
+        pagination_items_per_page: 30
+        pagination_maximum_items_per_page: 100
+
+        cache_headers:
+            vary: ['Content-Type', 'Authorization', 'Origin']

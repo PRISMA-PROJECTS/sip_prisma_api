@@ -1,0 +1,31 @@
+### Symfony ###
+/.env.local
+/.env.local.php
+/.env.*.local
+/config/secrets/prod/prod.decrypt.private.php
+/public/bundles/
+/var/
+/vendor/
+
+### JWT ###
+/config/jwt/*.pem
+
+### IDE ###
+/.idea/
+/.vscode/
+/.history/
+/.claude/
+
+### Backup ###
+/composer.json.bak
+/composer.lock.bak
+*.bak
+
+### System ###
+.DS_Store
+Thumbs.db
+
+### Testing ###
+/.phpunit.cache/
+/.phpunit.result.cache
+/coverage/
