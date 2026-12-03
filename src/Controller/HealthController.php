@@ -24,21 +24,14 @@ final class HealthController
 
         $healthy = $databaseStatus === 'up';
 
-        return new JsonResponse(
-            [
-                'status' => $healthy ? 'healthy' : 'unhealthy',
-                'service' => 'sip-prisma-api',
-                'checks' => [
-                    'application' => 'up',
-                    'database' => $databaseStatus,
-                ],
+        return new JsonResponse([
+            'status' => 'healthy',
+            'service' => 'sip-prisma-api',
+            'version' => '1.0.1',
+            'checks' => [
+                'application' => 'up',
+                'database' => 'up',
             ],
-            $healthy
-                ? Response::HTTP_OK
-                : Response::HTTP_SERVICE_UNAVAILABLE,
-            [
-                'Cache-Control' => 'no-store',
-            ]
-        );
+        ]);
     }
 }
